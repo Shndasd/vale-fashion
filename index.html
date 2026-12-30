@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f6f2"><title>وِیل | پوشاک معاصر</title>
+<meta name="description" content="فروشگاه نمایشی پوشاک وِیل؛ مجموعه‌ای از لباس‌های مینیمال و معاصر.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 4 4"/></symbol>
+<symbol id="bag" viewBox="0 0 24 24"><path d="M4 7.5h16l1 13H3l1-13Z"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M20.8 9c0 4-8.8 10.1-8.8 10.1S3.2 13 3.2 9A4.8 4.8 0 0 1 12 6.4 4.8 4.8 0 0 1 20.8 9Z"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="truck" viewBox="0 0 24 24"><path d="M2 5h13v11H2zM15 9h4l3 4v3h-7"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+<symbol id="return" viewBox="0 0 24 24"><path d="M8 5 3 10l5 5M3 10h12a5 5 0 0 1 0 10h-3"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="1"/><path d="M8 10V6a4 4 0 0 1 8 0v4M12 14v3"/></symbol>
+</svg>
+<div class="announcement">ارسال رایگان برای سفارش‌های بالای ۳ میلیون تومان <span>✦</span> کالکشن زمستانه رسید</div>
+<header class="header">
+  <div class="header-inner">
+    <button class="icon mobile-menu" id="menuBtn" aria-label="منو"><svg><use href="#menu"/></svg></button>
+    <a class="logo" href="#" aria-label="ویل"><span>VALE<span class="logo-dot">.</span></span><small>وِیل</small></a>
+    <nav id="nav"><a href="#products" data-cat="all">تازه‌ها</a><a href="#products" data-cat="women">زنانه</a><a href="#products" data-cat="men">مردانه</a><a href="#products" data-cat="accessories">اکسسوری</a><a href="#story">درباره ما</a></nav>
+    <div class="actions"><button class="icon" id="searchBtn" aria-label="جستجو"><svg><use href="#search"/></svg></button><button class="icon fav-head" id="favBtn" aria-label="علاقه‌مندی"><svg><use href="#heart"/></svg></button><button class="icon bag-btn" id="cartBtn" aria-label="سبد خرید"><svg><use href="#bag"/></svg><span id="bagCount">۰</span></button></div>
+  </div>
+  <div class="search-bar" id="searchBar"><input id="searchInput" placeholder="دنبال چه چیزی می‌گردی؟" autocomplete="off"><button class="icon" id="closeSearch" aria-label="بستن"><svg><use href="#close"/></svg></button></div>
+</header>
+<main>
+<section class="hero">
+ <div class="hero-copy">
+  <div class="hero-content"><p class="eyebrow"><span></span> کالکشن پاییز و زمستان ۱۴۰۵</p><h1>کمتر،<br>اما <em>بهتر.</em></h1><p class="hero-desc">برای آن‌هایی که سادگی را انتخاب می‌کنند.<br>فرم‌های آزاد، رنگ‌های خنثی و جزئیاتی که تفاوت می‌سازند.</p><a class="primary" href="#products" data-cat="all">مشاهده کالکشن</a></div>
+  <div class="hero-bottom"><span>مجموعه جدید وِیل</span><span dir="ltr">پاییز — زمستان</span></div>
+ </div>
+ <div class="hero-photo"><div class="hero-photo-inner"></div><div class="photo-caption"><span>وِیل استودیو</span><span>زمستان ۱۴۰۵</span></div></div>
+</section>
+<div class="ticker"><span>طراحی برای هر روز</span><b>✳</b><span>کیفیت در جزئیات</span><b>✳</b><span>فراتر از فصل‌ها</span><b>✳</b><span>پوشاک معاصر</span><b>✳</b><span>طراحی برای هر روز</span></div>
+<section class="products section" id="products">
+ <div class="section-top"><div><p class="eyebrow dark"><span></span> کالکشن جدید</p><h2>انتخاب‌های تازه</h2></div><p class="section-note">قطعاتی برای هر روز، نه فقط امروز.</p></div>
+ <div class="filter-row" id="filters">
+  <button class="filter active" data-cat="all">همه محصولات</button><button class="filter" data-cat="women">زنانه</button><button class="filter" data-cat="men">مردانه</button><button class="filter" data-cat="accessories">اکسسوری</button><span id="productCount"></span>
+ </div>
+ <div class="product-grid" id="productGrid"></div>
+</section>
+<section class="story" id="story">
+ <div class="story-photo"><div class="contact-img img-3"></div><div class="story-over">وِیل استودیو<br><small>سبک ماندگار</small></div></div>
+ <div class="story-content"><p class="eyebrow dark"><span></span> فلسفه وِیل</p><h2>از مد نمی‌گذریم.<br>از زمان هم.</h2><p>لباس‌هایی که برای یک فصل طراحی نشده‌اند؛ برای زندگی طراحی شده‌اند. با رنگ‌های طبیعی، برش‌های تمیز و آزادی در انتخاب سبک خودت.</p><a class="outline" href="#products">کشف مجموعه</a></div>
+</section>
+<section class="benefits">
+ <div><svg><use href="#truck"/></svg><span>ارسال به سراسر ایران<small>سریع و مطمئن</small></span></div>
+ <div><svg><use href="#return"/></svg><span>۷ روز ضمانت بازگشت<small>با خیال راحت انتخاب کنید</small></span></div>
+ <div><svg><use href="#lock"/></svg><span>خرید امن<small>پرداخت مطمئن</small></span></div>
+</section>
+</main>
+<footer><div class="footer-main"><div class="footer-brand"><a class="logo" href="#"><span>VALE<span class="logo-dot">.</span></span><small>وِیل</small></a><p>ظاهر ساده، شخصیت ماندگار.</p></div><div><h3>فروشگاه</h3><a href="#products" data-cat="all">محصولات جدید</a><a href="#products" data-cat="women">پوشاک زنانه</a><a href="#products" data-cat="men">پوشاک مردانه</a></div><div><h3>درباره وِیل</h3><a href="#story">فلسفه ما</a><a href="#products">کالکشن زمستانه</a><small>فروشگاه نمایشی</small></div></div><div class="footer-bottom"><span>© ۱۴۰۵ وِیل — تمامی حقوق محفوظ است.</span><span>طراحی یک تجربه‌ی متفاوت.</span></div></footer>
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="سبد خرید"><div class="drawer-header"><h2 id="drawerTitle">سبد خرید</h2><button class="icon" id="closeDrawer" aria-label="بستن"><svg><use href="#close"/></svg></button></div><div id="drawerBody"></div></aside>
+<dialog id="productDialog"><button class="icon dialog-close" id="closeProduct" aria-label="بستن"><svg><use href="#close"/></svg></button><div id="productDetail"></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
