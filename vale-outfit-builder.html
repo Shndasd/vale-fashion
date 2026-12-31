@@ -1,0 +1,1645 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ست‌ساز هوشمند وِیل</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
+  
+  
+  
+  
+
+  :root {
+    --bg: #F4F2EE;
+    --surface: #FFFFFF;
+    --surface-soft: #ECE9E2;
+    --ink: #171715;
+    --ink-muted: #65635D;
+    --line: #E0DCD3;
+    --accent: #555D4B;
+    --accent-soft: #E5E8E0;
+    --accent-ink: #FFFFFF;
+    --stage-bg: #EBE8E1;
+    --radius-lg: 20px;
+    --radius-md: 14px;
+    --radius-pill: 999px;
+    --shadow-sm: 0 2px 10px rgba(23, 23, 21, 0.04);
+    --shadow-md: 0 12px 32px rgba(23, 23, 21, 0.12);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+    font-feature-settings: "ss01";
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    padding-bottom: calc(108px + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Header */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(244, 242, 238, 0.9);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .brand {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  .brand-word {
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    line-height: 1.1;
+  }
+
+  .brand-sub {
+    font-size: 11px;
+    color: var(--ink-muted);
+    font-weight: 500;
+  }
+
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .icon-btn {
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 13px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease;
+  }
+
+  .icon-btn:active {
+    transform: scale(0.95);
+    background: var(--surface-soft);
+  }
+
+  .badge-count {
+    background: var(--ink);
+    color: #fff;
+    border-radius: 999px;
+    font-size: 10px;
+    min-width: 18px;
+    height: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 5px;
+    font-weight: 700;
+  }
+
+  /* Layout Container */
+  .shell {
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 16px 16px 24px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  @media (min-width: 820px) {
+    .shell {
+      grid-template-columns: minmax(340px, 430px) minmax(0, 1fr);
+      align-items: start;
+      padding: 24px 24px 36px;
+      gap: 28px;
+    }
+    .stage-col {
+      position: sticky;
+      top: 84px;
+    }
+  }
+
+  .stage-col, .panel-col {
+    min-width: 0;
+  }
+
+  /* Live Preview Stage */
+  .stage-card {
+    background: var(--stage-bg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 16px 16px 14px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stage-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .harmony-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.86);
+    border: 1px solid rgba(23, 23, 21, 0.08);
+    padding: 5px 11px;
+    border-radius: var(--radius-pill);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .harmony-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .stage-discount {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 5px 10px;
+    border-radius: var(--radius-pill);
+  }
+
+  .canvas-wrap {
+    width: 100%;
+    aspect-ratio: 4 / 4.25;
+    max-height: 360px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .outfit-svg {
+    width: 100%;
+    height: 100%;
+    max-width: 310px;
+    overflow: visible;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .outfit-svg.pop {
+    transform: scale(1.03);
+  }
+
+  .garment-group {
+    cursor: pointer;
+    transition: opacity 0.2s ease, transform 0.25s ease;
+  }
+
+  .garment-group path,
+  .garment-group rect,
+  .garment-group circle,
+  .garment-group ellipse {
+    transition: fill 0.28s ease, stroke 0.28s ease;
+  }
+
+  /* Active Layer Quick Tags inside Stage */
+  .stage-layers {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .mini-tag {
+    min-height: 34px;
+    border: 1px solid rgba(23, 23, 21, 0.08);
+    background: rgba(255, 255, 255, 0.78);
+    border-radius: var(--radius-pill);
+    padding: 4px 10px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+  }
+
+  .mini-tag.active {
+    background: var(--ink);
+    color: #fff;
+    border-color: var(--ink);
+  }
+
+  .mini-tag-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    border: 1px solid rgba(0,0,0,0.18);
+    flex-shrink: 0;
+  }
+
+  /* Category Tabs */
+  .cat-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    background: var(--surface-soft);
+    padding: 5px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--line);
+  }
+
+  .cat-tab {
+    min-height: 44px;
+    border: none;
+    background: transparent;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    cursor: pointer;
+    transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+  }
+
+  .cat-tab.active {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* Section Card */
+  .panel-section {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    margin-top: 12px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  .section-hint {
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  /* Garment Grid */
+  .item-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  @media (min-width: 520px) {
+    .item-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .item-card {
+    border: 1.5px solid var(--line);
+    background: var(--bg);
+    border-radius: var(--radius-md);
+    padding: 11px 10px;
+    text-align: right;
+    font-family: inherit;
+    color: var(--ink);
+    cursor: pointer;
+    min-height: 78px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 6px;
+    transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+  }
+
+  .item-card:active {
+    transform: scale(0.97);
+  }
+
+  .item-card.selected {
+    border-color: var(--ink);
+    background: var(--surface);
+    box-shadow: 0 0 0 1px var(--ink) inset;
+  }
+
+  .item-name {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .item-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 11.5px;
+    color: var(--ink-muted);
+  }
+
+  .item-price {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  /* Color Swatches */
+  .swatch-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .swatch-btn {
+    min-height: 44px;
+    border-radius: var(--radius-pill);
+    border: 1.5px solid var(--line);
+    background: var(--surface);
+    padding: 5px 12px 5px 7px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink);
+    cursor: pointer;
+    transition: border-color 0.15s ease, transform 0.12s ease;
+  }
+
+  .swatch-btn:active {
+    transform: scale(0.96);
+  }
+
+  .swatch-btn.selected {
+    border-color: var(--ink);
+    background: var(--surface-soft);
+    font-weight: 700;
+  }
+
+  .swatch-circle {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, 0.18);
+    flex-shrink: 0;
+  }
+
+  /* Size Pills */
+  .size-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .size-btn {
+    min-height: 44px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+  }
+
+  .size-btn.selected {
+    background: var(--ink);
+    color: #fff;
+    border-color: var(--ink);
+  }
+
+  /* Saved Looks Strip */
+  .saved-list {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .saved-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .saved-card {
+    flex: 0 0 185px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    border-radius: var(--radius-md);
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .saved-swatches {
+    display: flex;
+    gap: 5px;
+  }
+
+  .saved-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 1px solid rgba(0,0,0,0.16);
+  }
+
+  .saved-title {
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .saved-price {
+    font-size: 11.5px;
+    color: var(--ink-muted);
+  }
+
+  .saved-btns {
+    display: flex;
+    gap: 6px;
+  }
+
+  .saved-apply, .saved-del {
+    min-height: 36px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid var(--line);
+  }
+
+  .saved-apply {
+    flex: 1;
+    background: var(--surface);
+    color: var(--ink);
+  }
+
+  .saved-del {
+    padding: 0 10px;
+    background: transparent;
+    color: #9A3434;
+  }
+
+  /* Summary Breakdown */
+  .breakdown {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 2px;
+  }
+
+  .b-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+
+  .b-row strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .b-row.discount {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .b-row.total {
+    border-top: 1px dashed var(--line);
+    padding-top: 10px;
+    margin-top: 4px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .demo-note {
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    margin: 18px auto 6px;
+    max-width: 540px;
+    line-height: 1.65;
+  }
+
+  /* Sticky Bottom Checkout Bar */
+  .bottom-bar {
+    position: fixed;
+    right: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 30;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-top: 1px solid var(--line);
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -6px 24px rgba(23, 23, 21, 0.06);
+  }
+
+  .bottom-inner {
+    max-width: 1060px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .total-box {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+  }
+
+  .total-label {
+    font-size: 11px;
+    color: var(--ink-muted);
+  }
+
+  .total-num-wrap {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  .total-num {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    transition: transform 0.2s ease;
+  }
+
+  .total-num.bump {
+    transform: scale(1.07);
+    color: var(--accent);
+  }
+
+  .total-old {
+    font-size: 12px;
+    color: var(--ink-muted);
+    text-decoration: line-through;
+  }
+
+  .cta-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .btn-save {
+    min-width: 46px;
+    min-height: 46px;
+    border-radius: 12px;
+    border: 1.5px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 0 12px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+  }
+
+  .btn-primary {
+    min-height: 46px;
+    border-radius: 12px;
+    border: none;
+    background: var(--ink);
+    color: #fff;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 0 20px;
+    cursor: pointer;
+    transition: transform 0.12s ease, opacity 0.12s ease;
+  }
+
+  .btn-primary:active, .btn-save:active {
+    transform: scale(0.96);
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    top: 76px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-10px);
+    background: var(--ink);
+    color: #fff;
+    padding: 9px 16px;
+    border-radius: var(--radius-pill);
+    font-size: 12.5px;
+    font-weight: 600;
+    z-index: 60;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    white-space: nowrap;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* In-page Modal Sheet */
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(23, 23, 21, 0.42);
+    z-index: 50;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .backdrop.open {
+    display: flex;
+  }
+
+  .sheet {
+    width: 100%;
+    max-width: 540px;
+    max-height: 86vh;
+    overflow-y: auto;
+    background: var(--surface);
+    border-radius: 22px 22px 0 0;
+    padding: 18px 18px calc(22px + env(safe-area-inset-bottom, 0px));
+    box-shadow: var(--shadow-md);
+  }
+
+  @media (min-width: 600px) {
+    .backdrop {
+      align-items: center;
+      padding: 20px;
+    }
+    .sheet {
+      border-radius: 22px;
+      padding: 22px;
+    }
+  }
+
+  .sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+
+  .sheet-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  .sheet-close {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 18px;
+    cursor: pointer;
+  }
+
+  .cart-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .cart-item-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .cart-swatch {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    border: 1px solid rgba(0,0,0,0.14);
+    flex-shrink: 0;
+  }
+
+  .cart-name {
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+
+  .cart-sub {
+    font-size: 11.5px;
+    color: var(--ink-muted);
+  }
+
+  .order-confirm {
+    margin-top: 14px;
+    background: var(--accent-soft);
+    border: 1px solid rgba(85, 93, 75, 0.25);
+    border-radius: 14px;
+    padding: 12px 14px;
+    font-size: 12.5px;
+    line-height: 1.7;
+    color: var(--ink);
+  }
+
+  .sheet-actions {
+    margin-top: 16px;
+    display: flex;
+    gap: 10px;
+  }
+
+  .sheet-actions a,
+  .sheet-actions button {
+    flex: 1;
+    min-height: 46px;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .btn-outline {
+    background: var(--bg);
+    color: var(--ink);
+    border: 1.5px solid var(--line);
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-word">VALE</div>
+    <div class="brand-sub">ست‌ساز هوشمند · طراحی مستر چرخی</div>
+  </div>
+  <div class="topbar-actions">
+    <button class="icon-btn" id="shuffleBtn" type="button" aria-label="پیشنهاد تصادفی">
+      <span>↻</span>
+      <span>ست تصادفی</span>
+    </button>
+    <button class="icon-btn" id="savedJumpBtn" type="button" aria-label="ست‌های ذخیره‌شده">
+      <span>ذخیره</span>
+      <span class="badge-count" id="savedCount">0</span>
+    </button>
+  </div>
+</header>
+
+<main class="shell">
+  <!-- Stage Column -->
+  <section class="stage-col">
+    <div class="stage-card">
+      <div class="stage-top">
+        <div class="harmony-pill">
+          <span class="harmony-dot"></span>
+          <span id="harmonyLabel">هارمونی عالی · مینیمال شهری</span>
+        </div>
+        <div class="stage-discount" id="discountPill">۱۰٪ تخفیف ست فعال</div>
+      </div>
+
+      <div class="canvas-wrap">
+        <svg id="outfitSvg" class="outfit-svg" viewBox="0 0 320 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="پیش‌نمایش زنده ست پوشاک">
+          <defs>
+            <linearGradient id="stageGlow" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.65"/>
+              <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <!-- Soft Studio Pedestal -->
+          <ellipse cx="160" cy="348" rx="92" ry="11" fill="#171715" opacity="0.09"/>
+          <ellipse cx="160" cy="190" rx="115" ry="145" fill="url(#stageGlow)" opacity="0.6"/>
+
+          <!-- Minimalist Head/Hanger Silhouette -->
+          <path d="M160 22 C160 15, 169 13, 169 20 C169 24, 160 26, 160 32" fill="none" stroke="#8C8980" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M160 32 L118 52 L202 52 Z" fill="none" stroke="#8C8980" stroke-width="2.6" stroke-linejoin="round"/>
+
+          <!-- Bottom Layer (Trousers) -->
+          <g class="garment-group" id="svgBottomGroup" data-layer="bottom"></g>
+
+          <!-- Top / Base Layer (Shirt / Knit / Hoodie) -->
+          <g class="garment-group" id="svgTopGroup" data-layer="top"></g>
+
+          <!-- Outerwear Layer (Blazer / Trench / Bomber / Jacket) -->
+          <g class="garment-group" id="svgOuterGroup" data-layer="outer"></g>
+
+          <!-- Accessory Layer (Bag / Belt / Scarf) -->
+          <g class="garment-group" id="svgAccGroup" data-layer="acc"></g>
+        </svg>
+      </div>
+
+      <div class="stage-layers" id="stageTags"></div>
+    </div>
+
+    <!-- Live Summary Card -->
+    <div class="panel-section">
+      <div class="section-head">
+        <h2 class="section-title">خلاصهٔ ست فعلی</h2>
+        <span class="section-hint" id="selectedSizeHint">سایز M</span>
+      </div>
+      <div class="breakdown" id="breakdownBox"></div>
+    </div>
+  </section>
+
+  <!-- Controls Column -->
+  <section class="panel-col">
+    <nav class="cat-tabs" role="tablist" aria-label="بخش‌های لباس">
+      <button class="cat-tab active" data-tab="outer" role="tab" type="button">رویه / کت</button>
+      <button class="cat-tab" data-tab="top" role="tab" type="button">پیراهن</button>
+      <button class="cat-tab" data-tab="bottom" role="tab" type="button">شلوار</button>
+      <button class="cat-tab" data-tab="acc" role="tab" type="button">اکسسوری</button>
+    </nav>
+
+    <!-- Model Picker -->
+    <div class="panel-section">
+      <div class="section-head">
+        <h2 class="section-title" id="pickerTitle">انتخاب مدل رویه / کت</h2>
+        <span class="section-hint" id="pickerCount">۵ مدل</span>
+      </div>
+      <div class="item-grid" id="itemGrid"></div>
+    </div>
+
+    <!-- Color Picker -->
+    <div class="panel-section" id="colorSection">
+      <div class="section-head">
+        <h2 class="section-title">انتخاب رنگ پارچه</h2>
+        <span class="section-hint" id="colorNameHint">زیتونی تیره</span>
+      </div>
+      <div class="swatch-row" id="swatchRow"></div>
+    </div>
+
+    <!-- Size Picker -->
+    <div class="panel-section">
+      <div class="section-head">
+        <h2 class="section-title">سایز دلخواه</h2>
+        <span class="section-hint">راهنمای فیت اورسایز</span>
+      </div>
+      <div class="size-row" id="sizeRow">
+        <button class="size-btn" data-size="S" type="button">S</button>
+        <button class="size-btn selected" data-size="M" type="button">M</button>
+        <button class="size-btn" data-size="L" type="button">L</button>
+        <button class="size-btn" data-size="XL" type="button">XL</button>
+      </div>
+    </div>
+
+    <!-- Saved Looks -->
+    <div class="panel-section" id="savedSection">
+      <div class="section-head">
+        <h2 class="section-title">ست‌های ذخیره‌شده</h2>
+        <span class="section-hint" id="savedHint">برای مقایسه، ست دلخواهت رو ذخیره کن</span>
+      </div>
+      <div class="saved-list" id="savedList"></div>
+    </div>
+
+    <p class="demo-note">
+      این صفحه یک پیش‌نمایش تعاملی از «ست‌ساز آنلاین» است طراحی اختصاصی <strong>@mr_charkhi</strong>.
+      قیمت‌ها و ثبت سفارش داخل این صفحه نمایشی هستند.
+    </p>
+  </section>
+</main>
+
+<!-- Sticky Bottom Bar -->
+<div class="bottom-bar">
+  <div class="bottom-inner">
+    <div class="total-box">
+      <span class="total-label" id="bottomLabel">جمع کل ست (با ۱۰٪ تخفیف)</span>
+      <div class="total-num-wrap">
+        <span class="total-num" id="bottomTotal">۰ تومان</span>
+        <span class="total-old" id="bottomOld"></span>
+      </div>
+    </div>
+    <div class="cta-group">
+      <button class="btn-save" id="saveLookBtn" type="button">ذخیره</button>
+      <button class="btn-primary" id="cartBtn" type="button">مشاهده سبد ست</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Cart Sheet -->
+<div class="backdrop" id="cartBackdrop" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h3 class="sheet-title" id="cartTitle">سبد خرید ست اختصاصی</h3>
+      <button class="sheet-close" id="cartCloseBtn" type="button" aria-label="بستن">×</button>
+    </div>
+    <div id="cartItems"></div>
+    <div class="breakdown" id="cartSummary" style="margin-top: 12px;"></div>
+    <div id="orderDoneBox"></div>
+    <div class="sheet-actions">
+      <button class="btn-outline" id="copyLookBtn" type="button">کپی لیست ست</button>
+      <button class="btn-primary" id="placeDemoBtn" type="button">ثبت سفارش نمایشی</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const COLORS = [
+    { id: 'charcoal', name: 'مشکی زغالی', hex: '#262624', shade: '#141413', line: '#454540' },
+    { id: 'olive',    name: 'زیتونی تیره', hex: '#59614F', shade: '#3F4637', line: '#7A836E' },
+    { id: 'stone',    name: 'سنگی گرم',   hex: '#C4BCB0', shade: '#A49B8E', line: '#8C8478' },
+    { id: 'cream',    name: 'کرم استخوانی', hex: '#ECE7DC', shade: '#D6CEC0', line: '#B5AC9D' },
+    { id: 'espresso', name: 'قهوه‌ای اسپرسو', hex: '#5A463B', shade: '#3F3028', line: '#7A6153' }
+  ];
+
+  const CATALOG = {
+    outer: {
+      title: 'انتخاب مدل رویه / کت',
+      items: [
+        { id: 'blazer', name: 'کت اورسایز ساختارمند', fit: 'اورسایز', price: 2890000, shape: 'blazer' },
+        { id: 'trench', name: 'ترنچ بلند کمربنددار', fit: 'کلاسیک', price: 3450000, shape: 'trench' },
+        { id: 'bomber', name: 'بمبر مینیمال پشمی', fit: 'باکسی', price: 2650000, shape: 'bomber' },
+        { id: 'jacket', name: 'ژاکت یقه ایستاده', fit: 'ریلکس', price: 2390000, shape: 'jacket' },
+        { id: 'none',   name: 'بدون رویه', fit: 'فقط پایه', price: 0, shape: 'none' }
+      ]
+    },
+    top: {
+      title: 'انتخاب مدل پیراهن / پایه',
+      items: [
+        { id: 'linen',   name: 'پیراهن اورسایز لینن', fit: 'خنک', price: 1490000, shape: 'linen' },
+        { id: 'turtleneck', name: 'پلیور یقه اسکی ریزبافت', fit: 'اسلیم', price: 1680000, shape: 'turtleneck' },
+        { id: 'tee',     name: 'تیشرت سنگین نخی', fit: 'باکسی', price: 890000, shape: 'tee' },
+        { id: 'hoodie',  name: 'هودی مینیمال سنگشور', fit: 'اورسایز', price: 1790000, shape: 'hoodie' }
+      ]
+    },
+    bottom: {
+      title: 'انتخاب مدل شلوار',
+      items: [
+        { id: 'pleated',  name: 'شلوار پلیسه گشاد', fit: 'واید', price: 1780000, shape: 'pleated' },
+        { id: 'straight', name: 'شلوار راسته فوتر', fit: 'راسته', price: 1850000, shape: 'straight' },
+        { id: 'denim',    name: 'جین شسته مینیمال', fit: 'ریلکس', price: 1650000, shape: 'denim' },
+        { id: 'chino',    name: 'شلوار چینو تیلورد', fit: 'منظم', price: 1590000, shape: 'chino' }
+      ]
+    },
+    acc: {
+      title: 'انتخاب کیف و اکسسوری',
+      items: [
+        { id: 'tote',  name: 'کیف چرم شانه مینیمال', fit: 'چرمی', price: 1290000, shape: 'tote' },
+        { id: 'scarf', name: 'اسکارف کشمیری لطیف', fit: 'پاییزی', price: 690000, shape: 'scarf' },
+        { id: 'belt',  name: 'کمربند چرم سگک مات', fit: 'چرم طبیعی', price: 540000, shape: 'belt' },
+        { id: 'cross', name: 'کیف کراس‌بادی شهری', fit: 'جمع‌وجور', price: 980000, shape: 'cross' },
+        { id: 'none',  name: 'بدون اکسسوری', fit: 'ساده', price: 0, shape: 'none' }
+      ]
+    }
+  };
+
+  const DEFAULT_STATE = {
+    tab: 'outer',
+    size: 'M',
+    outer:  { id: 'blazer', color: 'olive' },
+    top:    { id: 'linen',  color: 'cream' },
+    bottom: { id: 'pleated', color: 'charcoal' },
+    acc:    { id: 'tote',   color: 'espresso' }
+  };
+
+  const PRESETS = [
+    { outer: {id:'blazer', color:'olive'}, top: {id:'linen', color:'cream'}, bottom: {id:'pleated', color:'charcoal'}, acc: {id:'tote', color:'espresso'} },
+    { outer: {id:'trench', color:'stone'}, top: {id:'turtleneck', color:'charcoal'}, bottom: {id:'straight', color:'charcoal'}, acc: {id:'cross', color:'espresso'} },
+    { outer: {id:'bomber', color:'charcoal'}, top: {id:'tee', color:'cream'}, bottom: {id:'denim', color:'stone'}, acc: {id:'belt', color:'charcoal'} },
+    { outer: {id:'jacket', color:'espresso'}, top: {id:'turtleneck', color:'cream'}, bottom: {id:'chino', color:'olive'}, acc: {id:'scarf', color:'stone'} },
+    { outer: {id:'none', color:'charcoal'}, top: {id:'hoodie', color:'olive'}, bottom: {id:'pleated', color:'cream'}, acc: {id:'cross', color:'charcoal'} }
+  ];
+
+  // State persistence (key-by-key in localStorage for mini-app safety)
+  function loadState() {
+    const s = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    try {
+      const sz = localStorage.getItem('vale_size');
+      if (sz && ['S','M','L','XL'].includes(sz)) s.size = sz;
+      ['outer','top','bottom','acc'].forEach(layer => {
+        const raw = localStorage.getItem('vale_pick_' + layer);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          const itemOk = CATALOG[layer].items.some(i => i.id === parsed.id);
+          const colOk = COLORS.some(c => c.id === parsed.color);
+          if (itemOk && colOk) s[layer] = parsed;
+        }
+      });
+    } catch (_) {}
+    return s;
+  }
+
+  function saveLayer(layer) {
+    try { localStorage.setItem('vale_pick_' + layer, JSON.stringify(state[layer])); } catch (_) {}
+  }
+
+  function saveSize(size) {
+    try { localStorage.setItem('vale_size', size); } catch (_) {}
+  }
+
+  function getSavedLooks() {
+    const list = [];
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith('vale_saved_')) {
+          try {
+            const val = JSON.parse(localStorage.getItem(k));
+            if (val && val.outer && val.top && val.bottom) {
+              list.push({ key: k, ...val });
+            }
+          } catch (_) {}
+        }
+      }
+    } catch (_) {}
+    list.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+    return list;
+  }
+
+  const state = loadState();
+  let lastTotal = 0;
+  let toastTimer = null;
+
+  const faDigits = n => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+  const formatPrice = n => faDigits(Math.round(n).toLocaleString('en-US')) + ' تومان';
+  const getColor = id => COLORS.find(c => c.id === id) || COLORS[0];
+  const getItem = (layer, id) => CATALOG[layer].items.find(i => i.id === id) || CATALOG[layer].items[0];
+
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
+  }
+
+  // Harmony detector
+  function calcHarmony() {
+    const chosenColors = ['outer','top','bottom','acc']
+      .filter(l => getItem(l, state[l].id).price > 0)
+      .map(l => state[l].color);
+    const unique = new Set(chosenColors);
+    if (unique.size === 1) return 'مونوکروم خالص · بسیار شیک';
+    if (unique.has('olive') && (unique.has('cream') || unique.has('stone'))) return 'هارمونی عالی · مینیمال شهری';
+    if (unique.has('charcoal') && unique.has('cream')) return 'کنتراست کلاسیک · بی‌زمان';
+    if (unique.has('espresso') && (unique.has('stone') || unique.has('cream'))) return 'پالت گرم زمستانی · لوکس';
+    if (unique.size <= 3) return 'ترکیب متعادل · آماده پوشش';
+    return 'استایل جسورانه · چهار‌رنگ';
+  }
+
+  function calcPricing() {
+    const layers = ['outer','top','bottom','acc'];
+    let subtotal = 0;
+    let pieceCount = 0;
+    layers.forEach(l => {
+      const it = getItem(l, state[l].id);
+      if (it.price > 0) {
+        subtotal += it.price;
+        pieceCount += 1;
+      }
+    });
+    const discountRate = pieceCount >= 3 ? 0.10 : 0;
+    const discount = Math.round(subtotal * discountRate);
+    const total = subtotal - discount;
+    return { subtotal, discount, total, pieceCount, discountRate };
+  }
+
+  // SVG Drawing Functions
+  function renderOutfitSVG(animate = false) {
+    const svg = document.getElementById('outfitSvg');
+    const bottomItem = getItem('bottom', state.bottom.id);
+    const bottomCol = getColor(state.bottom.color);
+    const topItem = getItem('top', state.top.id);
+    const topCol = getColor(state.top.color);
+    const outerItem = getItem('outer', state.outer.id);
+    const outerCol = getColor(state.outer.color);
+    const accItem = getItem('acc', state.acc.id);
+    const accCol = getColor(state.acc.color);
+
+    // Bottom
+    let bHtml = '';
+    if (bottomItem.shape === 'pleated') {
+      bHtml = `
+        <path d="M119 196 L201 196 L218 338 L169 338 L160 242 L151 338 L102 338 Z" fill="${bottomCol.hex}" stroke="${bottomCol.shade}" stroke-width="1.5"/>
+        <path d="M138 196 L133 270 M182 196 L187 270" stroke="${bottomCol.line}" stroke-width="1.4" opacity="0.65"/>
+        <rect x="119" y="196" width="82" height="12" rx="2" fill="${bottomCol.shade}"/>
+      `;
+    } else if (bottomItem.shape === 'straight') {
+      bHtml = `
+        <path d="M121 196 L199 196 L204 338 L169 338 L160 240 L151 338 L116 338 Z" fill="${bottomCol.hex}" stroke="${bottomCol.shade}" stroke-width="1.5"/>
+        <path d="M140 202 L134 336 M180 202 L186 336" stroke="${bottomCol.line}" stroke-width="1" opacity="0.45"/>
+        <rect x="121" y="196" width="78" height="12" rx="2" fill="${bottomCol.shade}"/>
+      `;
+    } else if (bottomItem.shape === 'denim') {
+      bHtml = `
+        <path d="M120 196 L200 196 L209 336 L169 336 L160 244 L151 336 L111 336 Z" fill="${bottomCol.hex}" stroke="${bottomCol.shade}" stroke-width="1.5"/>
+        <path d="M123 212 Q137 224 146 206 M197 212 Q183 224 174 206" fill="none" stroke="${bottomCol.line}" stroke-width="1.3"/>
+        <line x1="160" y1="196" x2="160" y2="235" stroke="${bottomCol.line}" stroke-width="1.4"/>
+      `;
+    } else {
+      bHtml = `
+        <path d="M122 196 L198 196 L196 336 L168 336 L160 242 L152 336 L124 336 Z" fill="${bottomCol.hex}" stroke="${bottomCol.shade}" stroke-width="1.5"/>
+        <rect x="122" y="196" width="76" height="11" rx="2" fill="${bottomCol.shade}"/>
+        <line x1="160" y1="196" x2="160" y2="230" stroke="${bottomCol.line}" stroke-width="1.2"/>
+      `;
+    }
+    document.getElementById('svgBottomGroup').innerHTML = bHtml;
+
+    // Top / Base
+    let tHtml = '';
+    if (topItem.shape === 'turtleneck') {
+      tHtml = `
+        <rect x="145" y="45" width="30" height="22" rx="6" fill="${topCol.hex}" stroke="${topCol.shade}" stroke-width="1.4"/>
+        <path d="M112 65 L145 58 L175 58 L208 65 L220 140 L198 144 L194 104 L196 200 L124 200 L126 104 L122 144 L100 140 Z" fill="${topCol.hex}" stroke="${topCol.shade}" stroke-width="1.4"/>
+        <path d="M142 68 L142 198 M154 68 L154 198 M166 68 L166 198 M178 68 L178 198" stroke="${topCol.line}" stroke-width="0.9" opacity="0.28"/>
+      `;
+    } else if (topItem.shape === 'hoodie') {
+      tHtml = `
+        <path d="M135 46 Q160 28 185 46 L180 68 L140 68 Z" fill="${topCol.shade}"/>
+        <path d="M104 66 L140 58 L180 58 L216 66 L229 152 L203 156 L197 108 L202 204 L118 204 L123 108 L117 156 L91 152 Z" fill="${topCol.hex}" stroke="${topCol.shade}" stroke-width="1.4"/>
+        <path d="M140 146 L180 146 L187 178 L133 178 Z" fill="${topCol.shade}" opacity="0.28"/>
+        <line x1="152" y1="68" x2="152" y2="96" stroke="${topCol.line}" stroke-width="1.6" stroke-linecap="round"/>
+        <line x1="168" y1="68" x2="168" y2="96" stroke="${topCol.line}" stroke-width="1.6" stroke-linecap="round"/>
+      `;
+    } else if (topItem.shape === 'tee') {
+      tHtml = `
+        <path d="M108 66 L144 58 Q160 72 176 58 L212 66 L224 126 L199 130 L195 98 L197 200 L123 200 L125 98 L121 130 L96 126 Z" fill="${topCol.hex}" stroke="${topCol.shade}" stroke-width="1.4"/>
+        <path d="M144 58 Q160 74 176 58" fill="none" stroke="${topCol.shade}" stroke-width="3"/>
+      `;
+    } else {
+      // linen shirt
+      tHtml = `
+        <path d="M110 66 L143 56 L160 72 L177 56 L210 66 L222 146 L198 150 L195 102 L197 204 L123 204 L125 102 L122 150 L98 146 Z" fill="${topCol.hex}" stroke="${topCol.shade}" stroke-width="1.4"/>
+        <path d="M143 56 L160 74 L145 81 Z M177 56 L160 74 L175 81 Z" fill="${topCol.shade}" opacity="0.45"/>
+        <line x1="160" y1="74" x2="160" y2="202" stroke="${topCol.line}" stroke-width="1.1" opacity="0.5"/>
+        <circle cx="160" cy="96" r="1.8" fill="${topCol.shade}" opacity="0.7"/>
+        <circle cx="160" cy="122" r="1.8" fill="${topCol.shade}" opacity="0.7"/>
+        <circle cx="160" cy="148" r="1.8" fill="${topCol.shade}" opacity="0.7"/>
+        <circle cx="160" cy="174" r="1.8" fill="${topCol.shade}" opacity="0.7"/>
+      `;
+    }
+    document.getElementById('svgTopGroup').innerHTML = tHtml;
+
+    // Outerwear
+    let oHtml = '';
+    if (outerItem.shape === 'blazer') {
+      oHtml = `
+        <path d="M106 60 L141 52 L149 124 L144 228 L108 228 L113 114 L106 168 L83 162 L94 74 Z" fill="${outerCol.hex}" stroke="${outerCol.shade}" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M214 60 L179 52 L171 124 L176 228 L212 228 L207 114 L214 168 L237 162 L226 74 Z" fill="${outerCol.hex}" stroke="${outerCol.shade}" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M141 52 L127 96 L146 130 L149 124 Z" fill="${outerCol.shade}" opacity="0.55"/>
+        <path d="M179 52 L193 96 L174 130 L171 124 Z" fill="${outerCol.shade}" opacity="0.55"/>
+        <line x1="115" y1="184" x2="136" y2="184" stroke="${outerCol.line}" stroke-width="2" stroke-linecap="round"/>
+        <line x1="184" y1="184" x2="205" y2="184" stroke="${outerCol.line}" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="139" cy="154" r="2.6" fill="${outerCol.shade}"/>
+      `;
+    } else if (outerItem.shape === 'trench') {
+      oHtml = `
+        <path d="M103 60 L141 52 L150 128 L142 292 L92 292 L110 116 L101 174 L78 168 L91 74 Z" fill="${outerCol.hex}" stroke="${outerCol.shade}" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M217 60 L179 52 L170 128 L178 292 L228 292 L210 116 L219 174 L242 168 L229 74 Z" fill="${outerCol.hex}" stroke="${outerCol.shade}" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M141 52 L124 102 L147 132 Z M179 52 L196 102 L173 132 Z" fill="${outerCol.shade}" opacity="0.5"/>
+        <rect x="101" y="182" width="44" height="8" rx="3" fill="${outerCol.shade}"/>
+        <rect x="175" y="182" width="44" height="8" rx="3" fill="${outerCol.shade}"/>
+      `;
+    } else if (outerItem.shape === 'bomber') {
+      oHtml = `
+        <path d="M106 62 L142 56 L146 196 L112 196 L115 110 L108 162 L84 156 L94 74 Z" fill="${outerCol.hex}" stroke="${outerCol.shade}" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M214 62 L178 56 L174 196 L208 196 L205 110 L212 162 L236 156 L226 74 Z" fill="${outerCol.hex}" stroke="${outerCol.shade}" stroke-width="1.5" stroke-linejoin="round"/>
+        <rect x="112" y="187" width="34" height="10" rx="2" fill="${outerCol.shade}"/>
+        <rect x="174" y="187" width="34" height="10" rx="2" fill="${outerCol.shade}"/>
+      `;
+    } else if (outerItem.shape === 'jacket') {
+      oHtml = `
+        <path d="M107 60 L141 52 L147 206 L111 206 L113 110 L107 166 L85 160 L95 73 Z" fill="${outerCol.hex}" stroke="${outerCol.shade}" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M213 60 L179 52 L173 206 L209 206 L207 110 L213 166 L235 160 L225 73 Z" fill="${outerCol.hex}" stroke="${outerCol.shade}" stroke-width="1.5" stroke-linejoin="round"/>
+        <rect x="135" y="45" width="12" height="18" rx="3" fill="${outerCol.shade}"/>
+        <rect x="173" y="45" width="12" height="18" rx="3" fill="${outerCol.shade}"/>
+      `;
+    }
+    document.getElementById('svgOuterGroup').innerHTML = oHtml;
+
+    // Accessories
+    let aHtml = '';
+    if (accItem.shape === 'tote') {
+      aHtml = `
+        <path d="M242 212 C242 184, 270 184, 270 212" fill="none" stroke="${accCol.shade}" stroke-width="4" stroke-linecap="round"/>
+        <path d="M229 212 L283 212 L290 278 C290 282, 286 285, 282 285 L230 285 C226 285, 222 282, 222 278 Z" fill="${accCol.hex}" stroke="${accCol.shade}" stroke-width="1.6"/>
+        <line x1="234" y1="226" x2="278" y2="226" stroke="${accCol.line}" stroke-width="1.2" opacity="0.6"/>
+      `;
+    } else if (accItem.shape === 'scarf') {
+      aHtml = `
+        <path d="M134 52 Q160 66 186 52 Q192 68 182 78 Q160 90 138 78 Q128 68 134 52 Z" fill="${accCol.hex}" stroke="${accCol.shade}" stroke-width="1.3"/>
+        <path d="M140 72 L136 140 L152 140 L156 76 Z" fill="${accCol.hex}" stroke="${accCol.shade}" stroke-width="1.2"/>
+        <path d="M168 74 L173 128 L186 128 L181 71 Z" fill="${accCol.shade}" opacity="0.85"/>
+      `;
+    } else if (accItem.shape === 'belt') {
+      aHtml = `
+        <rect x="119" y="196" width="82" height="10" rx="2" fill="${accCol.hex}" stroke="${accCol.shade}" stroke-width="1.2"/>
+        <rect x="152" y="194" width="16" height="14" rx="2" fill="none" stroke="#C7B99D" stroke-width="2.4"/>
+      `;
+    } else if (accItem.shape === 'cross') {
+      aHtml = `
+        <path d="M134 62 Q178 132 232 204" fill="none" stroke="${accCol.shade}" stroke-width="3.6" stroke-linecap="round"/>
+        <rect x="210" y="200" width="44" height="34" rx="8" fill="${accCol.hex}" stroke="${accCol.shade}" stroke-width="1.6"/>
+        <path d="M210 208 Q232 222 254 208" fill="none" stroke="${accCol.line}" stroke-width="1.5"/>
+        <circle cx="232" cy="218" r="2.8" fill="#C7B99D"/>
+      `;
+    }
+    document.getElementById('svgAccGroup').innerHTML = aHtml;
+
+    if (animate) {
+      svg.classList.remove('pop');
+      void svg.offsetWidth;
+      svg.classList.add('pop');
+      setTimeout(() => svg.classList.remove('pop'), 240);
+    }
+  }
+
+  function renderStageTags() {
+    const names = { outer: 'رویه', top: 'پیراهن', bottom: 'شلوار', acc: 'اکسسوری' };
+    const box = document.getElementById('stageTags');
+    box.innerHTML = ['outer','top','bottom','acc'].map(l => {
+      const it = getItem(l, state[l].id);
+      const col = getColor(state[l].color);
+      const active = state.tab === l ? 'active' : '';
+      return `<button class="mini-tag ${active}" type="button" data-layer="${l}">
+        <span class="mini-tag-dot" style="background:${it.price === 0 ? 'transparent' : col.hex}"></span>
+        <span>${names[l]}: ${it.price === 0 ? 'ندارد' : col.name.split(' ')[0]}</span>
+      </button>`;
+    }).join('');
+    box.querySelectorAll('.mini-tag').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.tab = btn.dataset.layer;
+        renderAll(false);
+      });
+    });
+  }
+
+  function renderTabs() {
+    document.querySelectorAll('.cat-tab').forEach(t => {
+      t.classList.toggle('active', t.dataset.tab === state.tab);
+    });
+  }
+
+  function renderPicker() {
+    const cat = CATALOG[state.tab];
+    document.getElementById('pickerTitle').textContent = cat.title;
+    document.getElementById('pickerCount').textContent = faDigits(cat.items.length) + ' مدل';
+
+    const grid = document.getElementById('itemGrid');
+    grid.innerHTML = cat.items.map(it => {
+      const selected = state[state.tab].id === it.id ? 'selected' : '';
+      return `<button class="item-card ${selected}" type="button" data-id="${it.id}">
+        <div class="item-name">${it.name}</div>
+        <div class="item-meta">
+          <span>${it.fit}</span>
+          <span class="item-price">${it.price === 0 ? '۰ تومان' : faDigits((it.price / 1000).toLocaleString('en-US')) + ' هـ ت'}</span>
+        </div>
+      </button>`;
+    }).join('');
+
+    grid.querySelectorAll('.item-card').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state[state.tab].id = btn.dataset.id;
+        saveLayer(state.tab);
+        renderAll(true);
+      });
+    });
+
+    // Color picker visibility
+    const currentItem = getItem(state.tab, state[state.tab].id);
+    const colorSection = document.getElementById('colorSection');
+    colorSection.style.opacity = currentItem.price === 0 ? '0.45' : '1';
+    colorSection.style.pointerEvents = currentItem.price === 0 ? 'none' : 'auto';
+
+    const activeColor = getColor(state[state.tab].color);
+    document.getElementById('colorNameHint').textContent = currentItem.price === 0 ? '—' : activeColor.name;
+
+    const swatchRow = document.getElementById('swatchRow');
+    swatchRow.innerHTML = COLORS.map(c => {
+      const sel = state[state.tab].color === c.id ? 'selected' : '';
+      return `<button class="swatch-btn ${sel}" type="button" data-color="${c.id}">
+        <span class="swatch-circle" style="background:${c.hex}"></span>
+        <span>${c.name}</span>
+      </button>`;
+    }).join('');
+
+    swatchRow.querySelectorAll('.swatch-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state[state.tab].color = btn.dataset.color;
+        saveLayer(state.tab);
+        renderAll(true);
+      });
+    });
+  }
+
+  function renderSize() {
+    document.getElementById('selectedSizeHint').textContent = 'سایز ' + state.size;
+    document.querySelectorAll('.size-btn').forEach(btn => {
+      btn.classList.toggle('selected', btn.dataset.size === state.size);
+    });
+  }
+
+  function renderPricingAndBreakdown() {
+    const p = calcPricing();
+    document.getElementById('harmonyLabel').textContent = calcHarmony();
+    const discPill = document.getElementById('discountPill');
+    if (p.discountRate > 0) {
+      discPill.textContent = '۱۰٪ تخفیف ست فعال';
+      discPill.style.opacity = '1';
+    } else {
+      discPill.textContent = '۳+ آیتم = ۱۰٪ تخفیف';
+      discPill.style.opacity = '0.75';
+    }
+
+    const layers = ['outer','top','bottom','acc'];
+    let rows = '';
+    layers.forEach(l => {
+      const it = getItem(l, state[l].id);
+      if (it.price > 0) {
+        const col = getColor(state[l].color);
+        rows += `<div class="b-row"><span>${it.name} (${col.name})</span><strong>${formatPrice(it.price)}</strong></div>`;
+      }
+    });
+    if (p.discount > 0) {
+      rows += `<div class="b-row discount"><span>تخفیف ست کامل (۱۰٪)</span><span>− ${formatPrice(p.discount)}</span></div>`;
+    }
+    rows += `<div class="b-row total"><span>جمع نهایی (${faDigits(p.pieceCount)} تکه)</span><span>${formatPrice(p.total)}</span></div>`;
+    document.getElementById('breakdownBox').innerHTML = rows;
+
+    // Bottom bar
+    const totalEl = document.getElementById('bottomTotal');
+    const oldEl = document.getElementById('bottomOld');
+    const lblEl = document.getElementById('bottomLabel');
+
+    lblEl.textContent = p.discount > 0 ? 'جمع کل ست (با ۱۰٪ تخفیف)' : 'جمع کل ست';
+    totalEl.textContent = formatPrice(p.total);
+    oldEl.textContent = p.discount > 0 ? formatPrice(p.subtotal) : '';
+
+    if (lastTotal !== p.total) {
+      totalEl.classList.remove('bump');
+      void totalEl.offsetWidth;
+      totalEl.classList.add('bump');
+      setTimeout(() => totalEl.classList.remove('bump'), 220);
+      lastTotal = p.total;
+    }
+  }
+
+  function renderSavedLooks() {
+    const looks = getSavedLooks();
+    document.getElementById('savedCount').textContent = faDigits(looks.length);
+    const listEl = document.getElementById('savedList');
+    const hintEl = document.getElementById('savedHint');
+
+    if (looks.length === 0) {
+      hintEl.textContent = 'هنوز ستی ذخیره نشده';
+      listEl.innerHTML = `<div style="font-size:12.5px;color:var(--ink-muted);padding:4px 0;">با دکمهٔ «ذخیره» پایین صفحه، ترکیب‌های مختلف رو اینجا کنار هم نگه دار.</div>`;
+      return;
+    }
+
+    hintEl.textContent = faDigits(looks.length) + ' ست ذخیره شده';
+    listEl.innerHTML = looks.map((lk, idx) => {
+      const dots = ['outer','top','bottom','acc']
+        .filter(l => lk[l] && getItem(l, lk[l].id).price > 0)
+        .map(l => `<span class="saved-dot" style="background:${getColor(lk[l].color).hex}"></span>`)
+        .join('');
+      const title = `${getItem('outer', lk.outer.id).price > 0 ? getItem('outer', lk.outer.id).name.split(' ')[0] : getItem('top', lk.top.id).name.split(' ')[0]} + ${getItem('bottom', lk.bottom.id).name.split(' ')[0]}`;
+      return `<div class="saved-card">
+        <div class="saved-swatches">${dots}</div>
+        <div class="saved-title">${title} · سایز ${lk.size || 'M'}</div>
+        <div class="saved-price">${formatPrice(lk.total || 0)}</div>
+        <div class="saved-btns">
+          <button class="saved-apply" type="button" data-idx="${idx}">پوشیدن</button>
+          <button class="saved-del" type="button" data-key="${lk.key}">حذف</button>
+        </div>
+      </div>`;
+    }).join('');
+
+    listEl.querySelectorAll('.saved-apply').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const lk = looks[Number(btn.dataset.idx)];
+        if (!lk) return;
+        ['outer','top','bottom','acc'].forEach(l => {
+          if (lk[l]) { state[l] = { ...lk[l] }; saveLayer(l); }
+        });
+        if (lk.size) { state.size = lk.size; saveSize(lk.size); }
+        renderAll(true);
+        showToast('ست ذخیره‌شده روی مانکن اومد');
+      });
+    });
+
+    listEl.querySelectorAll('.saved-del').forEach(btn => {
+      btn.addEventListener('click', () => {
+        try { localStorage.removeItem(btn.dataset.key); } catch (_) {}
+        renderSavedLooks();
+        showToast('ست حذف شد');
+      });
+    });
+  }
+
+  function renderCartModal() {
+    const p = calcPricing();
+    const layers = ['outer','top','bottom','acc'];
+    const itemsHtml = layers.map(l => {
+      const it = getItem(l, state[l].id);
+      if (it.price === 0) return '';
+      const col = getColor(state[l].color);
+      return `<div class="cart-item">
+        <div class="cart-item-info">
+          <span class="cart-swatch" style="background:${col.hex}"></span>
+          <div>
+            <div class="cart-name">${it.name}</div>
+            <div class="cart-sub">${col.name} · سایز ${state.size}</div>
+          </div>
+        </div>
+        <strong style="font-size:13px;">${formatPrice(it.price)}</strong>
+      </div>`;
+    }).join('');
+    document.getElementById('cartItems').innerHTML = itemsHtml || '<p style="font-size:13px;color:var(--ink-muted)">آیتمی انتخاب نشده است.</p>';
+
+    let sumHtml = `<div class="b-row"><span>جمع کل کالاها</span><strong>${formatPrice(p.subtotal)}</strong></div>`;
+    if (p.discount > 0) {
+      sumHtml += `<div class="b-row discount"><span>تخفیف ۱۰٪ ست کامل</span><span>− ${formatPrice(p.discount)}</span></div>`;
+    }
+    sumHtml += `<div class="b-row total"><span>مبلغ نهایی (نمایشی)</span><span>${formatPrice(p.total)}</span></div>`;
+    document.getElementById('cartSummary').innerHTML = sumHtml;
+    document.getElementById('orderDoneBox').innerHTML = '';
+  }
+
+  function renderAll(animate = false) {
+    renderTabs();
+    renderOutfitSVG(animate);
+    renderStageTags();
+    renderPicker();
+    renderSize();
+    renderPricingAndBreakdown();
+    renderSavedLooks();
+  }
+
+  // Event Wiring
+  document.querySelectorAll('.cat-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.tab = btn.dataset.tab;
+      renderAll(false);
+    });
+  });
+
+  ['svgOuterGroup','svgTopGroup','svgBottomGroup','svgAccGroup'].forEach(id => {
+    document.getElementById(id).addEventListener('click', () => {
+      const layer = document.getElementById(id).dataset.layer;
+      if (layer) {
+        state.tab = layer;
+        renderAll(false);
+      }
+    });
+  });
+
+  document.querySelectorAll('.size-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.size = btn.dataset.size;
+      saveSize(state.size);
+      renderSize();
+      showToast('سایز روی ' + state.size + ' تنظیم شد');
+    });
+  });
+
+  let presetIdx = 0;
+  document.getElementById('shuffleBtn').addEventListener('click', () => {
+    presetIdx = (presetIdx + 1) % PRESETS.length;
+    const p = PRESETS[presetIdx];
+    ['outer','top','bottom','acc'].forEach(l => {
+      state[l] = { ...p[l] };
+      saveLayer(l);
+    });
+    renderAll(true);
+    showToast('ترکیب پیشنهادی جدید آماده شد');
+  });
+
+  document.getElementById('savedJumpBtn').addEventListener('click', () => {
+    document.getElementById('savedSection').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  document.getElementById('saveLookBtn').addEventListener('click', () => {
+    const p = calcPricing();
+    const key = 'vale_saved_' + Date.now();
+    const payload = {
+      ts: Date.now(),
+      size: state.size,
+      total: p.total,
+      outer: { ...state.outer },
+      top: { ...state.top },
+      bottom: { ...state.bottom },
+      acc: { ...state.acc }
+    };
+    try { localStorage.setItem(key, JSON.stringify(payload)); } catch (_) {}
+    renderSavedLooks();
+    showToast('ست توی لیست ذخیره‌ها ثبت شد');
+  });
+
+  const backdrop = document.getElementById('cartBackdrop');
+  document.getElementById('cartBtn').addEventListener('click', () => {
+    renderCartModal();
+    backdrop.classList.add('open');
+  });
+  document.getElementById('cartCloseBtn').addEventListener('click', () => backdrop.classList.remove('open'));
+  backdrop.addEventListener('click', e => {
+    if (e.target === backdrop) backdrop.classList.remove('open');
+  });
+
+  document.getElementById('placeDemoBtn').addEventListener('click', () => {
+    const p = calcPricing();
+    document.getElementById('orderDoneBox').innerHTML = `
+      <div class="order-confirm">
+        <strong>سفارش نمایشی ثبت شد!</strong><br>
+        این دقیقاً همون تجربه‌ایه که مشتری تو سایت واقعی بوتیکت حس می‌کنه: بدون یه دونه «قیمت؟» تو دایرکت، کل ست ${faDigits(p.pieceCount)}تکه رو با سایز ${state.size} و تخفیف خودکار جمع می‌بنده.
+      </div>`;
+  });
+
+  document.getElementById('copyLookBtn').addEventListener('click', () => {
+    const p = calcPricing();
+    const lines = ['ست اختصاصی وِیل (سایز ' + state.size + '):'];
+    ['outer','top','bottom','acc'].forEach(l => {
+      const it = getItem(l, state[l].id);
+      if (it.price > 0) lines.push('- ' + it.name + ' (' + getColor(state[l].color).name + ')');
+    });
+    lines.push('جمع کل: ' + formatPrice(p.total));
+    document.getElementById('orderDoneBox').innerHTML = `
+      <div class="order-confirm" style="user-select:text;-webkit-user-select:text;">
+        <div style="font-size:11.5px;color:var(--ink-muted);margin-bottom:6px;">متن زیر را نگه دار و کپی کن:</div>
+        <div style="white-space:pre-line;font-weight:500;">${lines.join('\n')}</div>
+      </div>`;
+  });
+
+  renderAll(false);
+})();
+</script>
+</body>
+</html>
